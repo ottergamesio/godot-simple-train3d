@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://c1usd2lg7kgnx"]
+
+[ext_resource type="Script" uid="uid://dd64hf4o7cwl1" path="res://Scripts/TrainVehicle.cs" id="1_8hbg6"]
+[ext_resource type="Script" uid="uid://clgqhpgimvkc2" path="res://Scripts/Bogie.cs" id="2_wkww6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8tvtx"]
+albedo_color = Color(0.574219, 0.336456, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_anvb4"]
+material = SubResource("StandardMaterial3D_8tvtx")
+size = Vector3(5, 1, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eryx5"]
+albedo_color = Color(0.152344, 0.152344, 0.152344, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ofhts"]
+material = SubResource("StandardMaterial3D_eryx5")
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="TrainVehicle" type="Node3D"]
+script = ExtResource("1_8hbg6")
+metadata/_custom_type_script = "uid://dd64hf4o7cwl1"
+
+[node name="FrontBogie" type="PathFollow3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 0)
+script = ExtResource("2_wkww6")
+metadata/_custom_type_script = "uid://clgqhpgimvkc2"
+
+[node name="BackBogie" type="PathFollow3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0)
+script = ExtResource("2_wkww6")
+metadata/_custom_type_script = "uid://clgqhpgimvkc2"
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Main" type="Node3D" parent="Body"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Main"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_anvb4")
+
+[node name="Connectors" type="Node3D" parent="Body"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Connectors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0.25, 0)
+mesh = SubResource("BoxMesh_ofhts")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body/Connectors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0.25, 0)
+mesh = SubResource("BoxMesh_ofhts")

@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjxcs3kgsn2xc"]
+
+[ext_resource type="PackedScene" uid="uid://da2g62w728yed" path="res://scenes/track2.tscn" id="1_gsnyv"]
+[ext_resource type="Script" uid="uid://phch4xwt3mjw" path="res://Scripts/TestTracks1.cs" id="1_sp4v3"]
+[ext_resource type="PackedScene" uid="uid://1vdcow50mkhb" path="res://scenes/train_engine.tscn" id="2_gsnyv"]
+[ext_resource type="PackedScene" uid="uid://c1usd2lg7kgnx" path="res://scenes/train_vehicle.tscn" id="2_pdo4b"]
+[ext_resource type="PackedScene" uid="uid://bu804nasmtkp8" path="res://scenes/player_controller_component.tscn" id="3_sp4v3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgp6g"]
+albedo_color = Color(0, 0.339844, 0.108856, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gsnyv"]
+material = SubResource("StandardMaterial3D_sgp6g")
+
+[node name="TestTracks1" type="Node3D"]
+script = ExtResource("1_sp4v3")
+_trainVehicleScene = ExtResource("2_pdo4b")
+
+[node name="Tracks" type="Node3D" parent="."]
+
+[node name="Track" parent="Tracks" instance=ExtResource("1_gsnyv")]
+
+[node name="TrainEngine" parent="." instance=ExtResource("2_gsnyv")]
+
+[node name="PlayerControllerComponent" parent="TrainEngine" instance=ExtResource("3_sp4v3")]
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 10, -0.5, 10)
+mesh = SubResource("BoxMesh_gsnyv")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 10, 10, 5.76129)
+
+[node name="Camera3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 10, 10, 5.37925)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="OnTimerTimeout"]

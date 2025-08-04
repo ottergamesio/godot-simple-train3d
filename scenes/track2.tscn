@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://da2g62w728yed"]
+
+[ext_resource type="Script" uid="uid://73le8225fr6g" path="res://Scripts/Track.cs" id="1_yhkdr"]
+[ext_resource type="Script" uid="uid://chlibgijtmckr" path="res://Scripts/TrackJunction.cs" id="2_nd40e"]
+
+[sub_resource type="Curve3D" id="Curve3D_ur0e5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Track" type="Path3D"]
+curve = SubResource("Curve3D_ur0e5")
+script = ExtResource("1_yhkdr")
+metadata/_custom_type_script = "uid://73le8225fr6g"
+
+[node name="HeadPoint" type="PathFollow3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="TrackJunction" type="Area3D" parent="HeadPoint"]
+script = ExtResource("2_nd40e")
+_parent = NodePath("../..")
+_side = "Head"
+metadata/_custom_type_script = "uid://chlibgijtmckr"
+
+[node name="TailPoint" type="PathFollow3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="TrackJunction" type="Area3D" parent="TailPoint"]
+script = ExtResource("2_nd40e")
+_parent = NodePath("../..")
+_side = "Tail"
+metadata/_custom_type_script = "uid://chlibgijtmckr"

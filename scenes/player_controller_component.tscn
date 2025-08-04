@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bu804nasmtkp8"]
+
+[ext_resource type="Script" uid="uid://55f5l3uinxo" path="res://Scripts/PlayerControllerComponent.cs" id="1_h5gsi"]
+
+[node name="PlayerControllerComponent" type="Node"]
+script = ExtResource("1_h5gsi")

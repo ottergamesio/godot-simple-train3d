@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://be8jhpsu4n4mq"]
+
+[ext_resource type="Script" uid="uid://chlibgijtmckr" path="res://Scripts/TrackJunction.cs" id="1_dfneu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ed26x"]
+
+[node name="TrackJunction" type="Area3D"]
+script = ExtResource("1_dfneu")
+metadata/_custom_type_script = "uid://chlibgijtmckr"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_ed26x")
+
+[connection signal="area_entered" from="." to="." method="OnTrackJunctionAreaEntered"]

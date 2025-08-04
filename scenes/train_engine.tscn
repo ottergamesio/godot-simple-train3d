@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://1vdcow50mkhb"]
+
+[ext_resource type="PackedScene" uid="uid://c1usd2lg7kgnx" path="res://scenes/train_vehicle.tscn" id="1_5t17y"]
+[ext_resource type="Script" uid="uid://dovg7f622cgh2" path="res://Scripts/TrainEngine.cs" id="2_xnvws"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnvws"]
+albedo_color = Color(0.332031, 0.108948, 0.108948, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7sppi"]
+material = SubResource("StandardMaterial3D_xnvws")
+size = Vector3(5, 1, 1.5)
+
+[node name="TrainEngine" instance=ExtResource("1_5t17y")]
+script = ExtResource("2_xnvws")
+
+[node name="MeshInstance3D" parent="Body/Main" index="0"]
+mesh = SubResource("BoxMesh_7sppi")
